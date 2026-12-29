@@ -1,8 +1,16 @@
-# Tech-Layoffs-2023-SQL
+# Technology layoffs | Data quality and transformation
 
-This repository contains queries used to clean the Tech Layoffs 2023 dataset in the MySQL Server. The dataset includes the following fields: Company, Location, Industry, Total Laid Off, Percentage Laid Off, Date, Stage, Country, and Fund Raised. The process includes removing duplicates, standardizing the data, checking for data values and blank values, and removing unnecessary columns.
+Portfolio study of reported technology layoffs, not a complete census of employment losses.
 
-Files
-  1. Tech Layoffs 2023.csv (layoffs)
-  2. Tech Layoffs SQL.sql
-  3. Tech Layoffs_Cleaned.csv
+## Run locally
+```sh
+python -m pip install -r requirements.txt
+python run.py
+```
+The new DuckDB script reads the existing CSV without credentials. Original MySQL scripts and datasets are retained.
+
+## Method
+Normalize text and dates, parse numeric fields, exclude invalid ranges and rows lacking both measures, and deduplicate normalized records. Missing industries remain unknown rather than being assigned arbitrarily. Report input and output counts. Exact duplicates are a pragmatic assumption, not proof of identical real-world events.
+
+## Limitations
+Source provenance and completeness require verification. Reported layoffs are not a population-adjusted rate. Missing data, duplicate reporting and changing coverage can distort comparisons. No causal or current labour-market claims are made. Automated validation is configured; check workflow results.
