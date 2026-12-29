@@ -1,6 +1,6 @@
 CREATE OR REPLACE TABLE cleaned AS
 WITH normalized AS (
- SELECT trim(company) company, nullif(trim(location),'') location,
+ SELECT trim(company) company, nullif(trim("location"),'') AS "location",
  CASE WHEN trim(industry) LIKE 'Crypto%' THEN 'Crypto' ELSE nullif(trim(industry),'') END industry,
  try_cast(total_laid_off AS BIGINT) total_laid_off,
  try_cast(percentage_laid_off AS DOUBLE) percentage_laid_off,
